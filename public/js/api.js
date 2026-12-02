@@ -52,10 +52,10 @@ export class AbyssApi extends EventTarget {
       let payload;
       if (json) {
         try { payload = await response.json(); }
-        catch (error) { throw new Error('终端响应格式异常 · INVALID RESPONSE', { cause: error }); }
+        catch (error) { throw new Error('응답 형식 오류 · INVALID RESPONSE', { cause: error }); }
       }
-      if (!response.ok) throw new Error(payload?.error?.message ?? payload?.error ?? payload?.message ?? '终端拒绝 · REQUEST REJECTED');
-      if (!payload) throw new Error('终端响应格式异常 · INVALID RESPONSE');
+      if (!response.ok) throw new Error(payload?.error?.message ?? payload?.error ?? payload?.message ?? '요청 거부됨 · REQUEST REJECTED');
+      if (!payload) throw new Error('응답 형식 오류 · INVALID RESPONSE');
       if (payload.profile) this.onlineProfile = structuredClone(payload.profile);
       return payload;
     }
@@ -91,9 +91,9 @@ export class AbyssApi extends EventTarget {
     return this.request('upgrades/buy', { systemId }, ({ profile }) => {
       const def = Object.hasOwn(UPGRADE_DEFS, systemId) && UPGRADE_DEFS[systemId];
       const tier = profile.upgrades[systemId];
-      if (!def || tier >= def.maxTier) throw new Error('已达上限 · MAX TIER');
+      if (!def || tier >= def.maxTier) throw new Error('최대 등급 · MAX TIER');
       const cost = def.costs[tier];
-      if (profile.credits < cost) throw new Error('信用点不足 · LOW CREDIT');
+      if (profile.credits < cost) throw new Error('크레딧 부족 · LOW CREDIT');
       profile.credits -= cost;
       profile.upgrades[systemId]++;
       const stats = getUpgradeStats(profile.upgrades);
@@ -108,7 +108,7 @@ export class AbyssApi extends EventTarget {
   service(action) {
     return this.request('drydock/service', { action }, ({ profile }) => {
       const costs = serviceCosts(profile);
-      if (!Object.hasOwn(costs, action)) throw new Error('整备指令异常 · INVALID SERVICE');
+      if (!Object.hasOwn(costs, action)) throw new Error('정비 명령 오류 · INVALID SERVICE');
       const { hull, decoys } = profile;
       const repair = action !== 'restock';
       const restock = action !== 'repair';
@@ -126,7 +126,7 @@ export class AbyssApi extends EventTarget {
       }
       if ((restock || emergency) && profile.decoys === 0 && profile.credits < decoyCost) profile.decoys = 1;
       if (costs[action] && !profile.credits && hull === profile.hull && decoys === profile.decoys) {
-        throw new Error('信用点不足 · LOW CREDIT');
+        throw new Error('크레딧 부족 · LOW CREDIT');
       }
       return { profile };
     });

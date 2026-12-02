@@ -33,8 +33,8 @@ const presets = {
   full: { thrust: 100, light: 76, sonar: 55, pump: 15 },
   stealth: { thrust: 25, light: 0, sonar: 32, pump: 12 },
 };
-const losses = { HULL_BREACHED: '船体失压 · HULL FAILURE', CRUSHED_BY_PRESSURE: '耐压壳压溃 · PRESSURE COLLAPSE',
-  OXYGEN_DEPLETED: '氧气耗尽 · O₂ DEPLETED', PREDATOR_ATTACK: '生物撞击 · PREDATOR STRIKE' };
+const losses = { HULL_BREACHED: '선체 압력 상실 · HULL FAILURE', CRUSHED_BY_PRESSURE: '내압각 붕괴 · PRESSURE COLLAPSE',
+  OXYGEN_DEPLETED: '산소 고갈 · O₂ DEPLETED', PREDATOR_ATTACK: '생물 충돌 · PREDATOR STRIKE' };
 
 let state = 'TITLE';
 let sim = null;
@@ -85,7 +85,7 @@ async function launch(mode, profileOverride = null) {
   if (busy || (state === 'DRYDOCK' && drydock.busy)) return;
   busy = true;
   const notice = currentNotice();
-  notice.textContent = '准备下潜 · PREPARING';
+  notice.textContent = '잠수 준비 중 · PREPARING';
   try {
     const [{ profile }, daily] = await Promise.all([
       profileOverride ? { profile: profileOverride } : api.getProfile(),
@@ -93,7 +93,7 @@ async function launch(mode, profileOverride = null) {
     ]);
     if (profile.hull <= 0) {
       if (state !== 'DRYDOCK') await openDrydock(profile);
-      drydock.notice.textContent = '请先修复船体 · HULL SERVICE REQUIRED';
+      drydock.notice.textContent = '먼저 선체를 수리하세요 · HULL SERVICE REQUIRED';
       return;
     }
     const seed = daily?.seed ?? crypto.getRandomValues(new Uint32Array(1))[0];
@@ -102,7 +102,7 @@ async function launch(mode, profileOverride = null) {
     aim = snapshot.sub.aimAngle;
     renderer.glitchUntil = 0;
     cockpit.reset();
-    get('#dive-mode').textContent = mode === 'daily' ? '每日海沟 · ' + daily.dateKey : '自由航次 · STANDARD DIVE';
+    get('#dive-mode').textContent = mode === 'daily' ? '일일 해구 · ' + daily.dateKey : '자유 잠수 · STANDARD DIVE';
     setState('PLAYING');
     void canvas.getBoundingClientRect();
     const resized = renderer.resize();
@@ -136,7 +136,7 @@ function syncMute() {
   const muted = audio.isMuted();
   for (const button of document.querySelectorAll('[data-action="mute"]')) {
     button.setAttribute('aria-pressed', String(muted));
-    button.querySelector('span').textContent = muted ? '静音 MUTED' : '音频 AUDIO';
+    button.querySelector('span').textContent = muted ? '음소거 MUTED' : '오디오 AUDIO';
   }
 }
 
@@ -191,14 +191,14 @@ function fillManifest(summary) {
   const metric = (label, value, unit) =>
     '<div><small>' + label + '</small><strong class="mono">' + value + '</strong><span>' + unit + '</span></div>';
   get('#manifest-metrics').innerHTML =
-    metric('最深 DEPTH', Math.round(summary.maxDepth), 'm') +
-    metric('航时 TIME', durationText(summary.durationSec), '') +
-    metric('货物 CARGO', summary.outcome === 'EXTRACTED' ? summary.cargoCount : 0, '') +
-    metric('打捞收益 HAUL', '+' + summary.creditsEarned, 'CR');
+    metric('최대 수심 DEPTH', Math.round(summary.maxDepth), 'm') +
+    metric('항해 시간 TIME', durationText(summary.durationSec), '') +
+    metric('화물 CARGO', summary.outcome === 'EXTRACTED' ? summary.cargoCount : 0, '') +
+    metric('인양 수익 HAUL', '+' + summary.creditsEarned, 'CR');
   const relics = RELIC_DEFS.filter(relic => summary.relicsFound.includes(relic.id));
   get('#manifest-relics').textContent = summary.outcome === 'DESTROYED'
-    ? losses[summary.causeOfLoss] ?? '船体失事 · VESSEL LOST'
-    : '遗物 RELICS  /  ' + (relics.length ? relics.map(relic => relic.zhName).join(' · ') : '—');
+    ? losses[summary.causeOfLoss] ?? '선체 상실 · VESSEL LOST'
+    : '유물 RELICS  /  ' + (relics.length ? relics.map(relic => relic.zhName).join(' · ') : '—');
 }
 
 function recordFinalSample(summary) {
@@ -210,9 +210,9 @@ function recordFinalSample(summary) {
 
 function saveManifest() {
   saveFailed = false;
-  manifestNotice.textContent = '写入黑匣子 · LOGGING';
+  manifestNotice.textContent = '블랙박스 기록 중 · LOGGING';
   manifestSave = api.completeDive(manifest).then(({ profile }) => {
-    manifestNotice.textContent = '黑匣子已写入 · LOGGED';
+    manifestNotice.textContent = '블랙박스 기록 완료 · LOGGED';
     return profile;
   }, error => {
     saveFailed = true;

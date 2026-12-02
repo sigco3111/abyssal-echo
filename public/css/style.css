@@ -1,3 +1,5 @@
+@font-face { font-family: "Noto Sans KR"; font-weight: 400; font-display: swap; src: url("../fonts/NotoSansKR-400.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans KR"; font-weight: 700; font-display: swap; src: url("../fonts/NotoSansKR-700.woff2") format("woff2"); }
 :root {
   color-scheme: dark;
   --iron: #10161d;
@@ -9,8 +11,8 @@
   --cyan: #3cf2d8;
   --amber: #ff7f32;
   --red: #ff384c;
-  --mono: "Cascadia Mono", "IBM Plex Mono", Consolas, monospace;
-  --sans: "Bahnschrift", "Segoe UI", "Microsoft YaHei UI", system-ui, sans-serif;
+  --mono: "Cascadia Mono", "IBM Plex Mono", Consolas, "Noto Sans KR", monospace;
+  --sans: "Bahnschrift", "Segoe UI", "Noto Sans KR", "Microsoft YaHei UI", system-ui, sans-serif;
   --serif: "Baskerville", "Palatino Linotype", Georgia, "Songti SC", SimSun, serif;
   --line: #a58c5a40;
   --gutter: clamp(18px, 3.4vw, 65px);

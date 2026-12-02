@@ -94,41 +94,41 @@ export class CockpitController {
   constructor(root, onCommand) {
     this.root = root;
     const get = selector => root.querySelector(selector);
-    this.depth = new NeedleGauge(get('#depth-panel'), { id: 'depth', name: '深度', en: 'DEPTH', unit: 'm',
+    this.depth = new NeedleGauge(get('#depth-panel'), { id: 'depth', name: '수심', en: 'DEPTH', unit: 'm',
       minimum: 0, maximum: 1800, labels: [[0, 0], [0.25, 450], [0.5, 900], [0.75, 1350], [1, 1800]], zones: [[0, 1, '#517c69']],
       footer: '<span id="crush-limit" class="gauge-caption"></span>' });
-    this.noise = new NeedleGauge(get('#noise-panel'), { id: 'noise', name: '声噪', en: 'NOISE', unit: 'dB',
+    this.noise = new NeedleGauge(get('#noise-panel'), { id: 'noise', name: '소음', en: 'NOISE', unit: 'dB',
       minimum: 0, maximum: 130, labels: [[0, 0], [0.25, 33], [0.5, 65], [0.75, 98], [1, 130]],
       zones: [[0, 0.3, '#487851'], [0.3, 0.63, '#a16b24'], [0.63, 1, '#a93640']] });
-    this.core = new NeedleGauge(get('#core-panel'), { id: 'core', name: '反应堆', en: 'CORE', unit: '°C',
+    this.core = new NeedleGauge(get('#core-panel'), { id: 'core', name: '반응로', en: 'CORE', unit: '°C',
       minimum: 16, maximum: 112, labels: [[0, 16], [0.25, 40], [0.5, 64], [0.75, 88], [1, 112]],
       zones: [[0, 0.65, '#4b7760'], [0.65, 0.875, '#a16b24'], [0.875, 1, '#a93640']],
-      footer: '<span class="gauge-caption">母线 LOAD <b id="core-load">—</b></span>' });
+      footer: '<span class="gauge-caption">모선 LOAD <b id="core-load">—</b></span>' });
 
-    get('#vitals-panel').innerHTML = heading('生命维持', 'VITALS') +
-      bar('hull', '船体', 'HULL', '<span class="breach-lamps" aria-label="破口计数">' + '<i class="led"></i>'.repeat(4) + '</span>') +
-      bar('oxygen', '氧气', 'O₂') + bar('battery', '电池', 'BATTERY');
-    get('#switches-panel').innerHTML = heading('系统开关', 'SYSTEMS') +
-      '<div class="switch-bank">' + [['silent', '静默', 'SILENT', 'Q'], ['light', '照明', 'LIGHT', 'L'], ['pump', '排水', 'PUMP', 'E']]
+    get('#vitals-panel').innerHTML = heading('생명 유지', 'VITALS') +
+      bar('hull', '선체', 'HULL', '<span class="breach-lamps" aria-label="파손 부위 수">' + '<i class="led"></i>'.repeat(4) + '</span>') +
+      bar('oxygen', '산소', 'O₂') + bar('battery', '배터리', 'BATTERY');
+    get('#switches-panel').innerHTML = heading('시스템 스위치', 'SYSTEMS') +
+      '<div class="switch-bank">' + [['silent', '정숙', 'SILENT', 'Q'], ['light', '조명', 'LIGHT', 'L'], ['pump', '배수', 'PUMP', 'E']]
         .map(([id, zh, en, key]) => '<button type="button" class="physical-switch" data-command="' + id +
           '" aria-label="' + zh + ' ' + en + ' [' + key + ']" aria-pressed="false"><i class="led"></i><b class="toggle-lever"></b>' +
           '<span>' + zh + ' <small>' + en + '</small></span><kbd>' + key + '</kbd></button>').join('') + '</div>';
-    get('#bus-panel').innerHTML = heading('反应堆母线', 'POWER BUS',
-      '<i id="overload" class="led" title="母线过载 · OVER BUDGET"></i>') +
+    get('#bus-panel').innerHTML = heading('반응로 모선', 'POWER BUS',
+      '<i id="overload" class="led" title="모선 과부하 · OVER BUDGET"></i>') +
       '<div class="bus-sliders">' + keys.map((key, i) => '<label class="bus-channel" for="bus-' + key + '">' +
-        '<span><strong>' + ['推进', '照明', '声呐', '排水'][i] + '</strong> <small>' + key.toUpperCase() + '</small></span>' +
+        '<span><strong>' + ['추진', '조명', '소나', '배수'][i] + '</strong> <small>' + key.toUpperCase() + '</small></span>' +
         '<input type="range" id="bus-' + key + '" data-channel="' + key + '" min="0" max="100" step="1">' +
         '<output class="mono" for="bus-' + key + '"></output></label>').join('') + '</div>' +
-      '<div class="presets">' + [['balanced', '均衡', 'BAL'], ['full', '全速', 'FULL'], ['stealth', '静默', 'STEALTH']]
+      '<div class="presets">' + [['balanced', '균형', 'BAL'], ['full', '전속', 'FULL'], ['stealth', '정숙', 'STEALTH']]
         .map(([id, zh, en], i) => '<button type="button" class="trim-button" data-command="' + id + '" aria-pressed="false"><kbd>' + (i + 1) +
           '</kbd> ' + zh + ' <small>' + en + '</small></button>').join('') + '</div>';
     get('#weapons-panel').innerHTML =
       '<button type="button" class="ping-button" data-command="ping"><span class="ping-ring" aria-hidden="true"><i>◉</i></span>' +
-      '<span>声呐 <small>PING</small><kbd>SPACE</kbd></span></button>' +
-      '<button type="button" class="decoy-button" data-command="decoy" title="发射诱饵 [F / 右键]">' +
-      '<span>诱饵 <small>DECOY</small> <kbd>F</kbd></span><span class="tube-rack"></span></button>';
-    get('#cargo-panel').innerHTML = heading('打捞舱', 'CARGO') + '<span id="cargo-count" class="cargo-count mono"></span>' +
-      '<div class="cargo-grid"></div><div class="haul-total"><small>估值 HAUL</small> <strong class="mono"></strong> <span>CR</span></div>';
+      '<span>소나 <small>PING</small><kbd>SPACE</kbd></span></button>' +
+      '<button type="button" class="decoy-button" data-command="decoy" title="미끼 발사 [F / 오른쪽 클릭]">' +
+      '<span>미끼 <small>DECOY</small> <kbd>F</kbd></span><span class="tube-rack"></span></button>';
+    get('#cargo-panel').innerHTML = heading('인양 화물칸', 'CARGO') + '<span id="cargo-count" class="cargo-count mono"></span>' +
+      '<div class="cargo-grid"></div><div class="haul-total"><small>추정 가치 HAUL</small> <strong class="mono"></strong> <span>CR</span></div>';
 
     this.vitals = ['hull', 'oxygen', 'battery'].map(id => ({ value: get('#vital-' + id), bar: get('.vital-' + id + ' .bar i') }));
     this.breachLamps = [...root.querySelectorAll('.breach-lamps .led')];
@@ -178,7 +178,7 @@ export class CockpitController {
         const def = samples.get(e.node.typeId);
         this.flash = { until: time + 2.4, text: '+ ' + (def?.zhName ?? e.node.name) + ' · ' + e.node.value + ' CR' };
       }
-      if (e.type === 'BREACH_SEALED') this.flash = { until: time + 1.7, text: '破口已焊合 · BREACH SEALED' };
+      if (e.type === 'BREACH_SEALED') this.flash = { until: time + 1.7, text: '파손 부위 용접 완료 · BREACH SEALED' };
     }
   }
 
@@ -189,7 +189,7 @@ export class CockpitController {
     this.noise.update(sub.noiseDb, dt);
     this.core.update(sub.heat, dt, sub.thermalTrip ? Math.sin(time * 41) * 1.5 : 0);
     this.depth.setCrushDepth(stats.crushDepth);
-    assign(this.crushLimit, '压溃 ' + stats.crushDepth + ' m');
+    assign(this.crushLimit, '붕괴 수심 ' + stats.crushDepth + ' m');
     assign(this.load, Math.round(sub.totalLoad) + '%');
     this.overload.classList.toggle('alarm', sub.totalLoad > 100 || sub.thermalTrip > 0);
     this.root.classList.toggle('silent', sub.silentRunning);
@@ -229,14 +229,14 @@ export class CockpitController {
     this.dock.hidden = !canDock;
     let alert = '';
     let state = 'urgent';
-    if (sub.thermalTrip > 0) alert = '! 反应堆过载跳闸 · BREAKER TRIP';
-    else if (sub.breaches.length || sub.bilgeWater > 2) alert = '! 船体进水 · FLOODING';
-    else if (sub.crushRatio >= 0.85) alert = '! 逼近压溃深度 · PRESSURE';
-    else if (sub.hull / stats.maxHull < 0.35) alert = '! 船体损伤 · CRITICAL HULL';
-    else if (sub.oxygen < 20) alert = '! 氧气耗尽风险 · LOW O₂';
+    if (sub.thermalTrip > 0) alert = '! 반응로 과부하 차단 · BREAKER TRIP';
+    else if (sub.breaches.length || sub.bilgeWater > 2) alert = '! 선체 침수 · FLOODING';
+    else if (sub.crushRatio >= 0.85) alert = '! 붕괴 수심 접근 · PRESSURE';
+    else if (sub.hull / stats.maxHull < 0.35) alert = '! 선체 손상 · CRITICAL HULL';
+    else if (sub.oxygen < 20) alert = '! 산소 부족 위험 · LOW O₂';
     else if (this.flash?.until > time) { alert = this.flash.text; state = 'flash'; }
-    else if (sub.silentRunning) { alert = '静默潜航中 · SILENT RUNNING'; state = 'quiet'; }
-    else if (sub.inVent) { alert = '热泉上升流 · THERMAL PLUME'; state = 'flash'; }
+    else if (sub.silentRunning) { alert = '정숙 잠항 중 · SILENT RUNNING'; state = 'quiet'; }
+    else if (sub.inVent) { alert = '열수 상승류 · THERMAL PLUME'; state = 'flash'; }
     this.alert.dataset.level = state;
     assign(this.alert, alert);
   }

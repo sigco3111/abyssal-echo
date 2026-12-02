@@ -2,26 +2,26 @@ import { RELIC_DEFS, UPGRADE_DEFS, clamp } from './engine/constants.js';
 import { serviceCosts } from './api.js';
 
 const systems = {
-  hull: ['钛合金耐压壳', 31, 47],
-  drive: ['静音空化推进', 77, 49],
-  light: ['氙气探照灯', 33, 19],
-  sonar: ['磷光阵列声呐', 50, 20],
-  cutter: ['等离子牵引切割', 24, 73],
-  reactor: ['裂变堆与散热片', 50, 50],
-  bay: ['打捞舱与诱饵筒', 63, 68],
+  hull: ['티타늄 합금 내압각', 31, 47],
+  drive: ['정음 캐비테이션 추진', 77, 49],
+  light: ['제논 탐조등', 33, 19],
+  sonar: ['인광 어레이 소나', 50, 20],
+  cutter: ['플라스마 견인 절단기', 24, 73],
+  reactor: ['핵분열로와 방열판', 50, 50],
+  bay: ['인양 화물칸과 미끼 발사관', 63, 68],
 };
 const statLabels = {
-  crushDepth: ['压溃', 'm'], maxHull: ['船体', 'HP'], baseMass: ['质量', ''], thrustForce: ['推力', ''],
-  noiseMult: ['噪声倍率', '×'], lightRange: ['照明', 'px'], lightHalfAngle: ['半角', 'rad'],
-  sonarRange: ['探测', 'px'], sonarCooldown: ['冷却', 's'], detectMimics: ['识破拟态', ''],
-  cutterRange: ['切割', 'px'], cutterRate: ['速率', '×'], cutterNoise: ['声噪', 'dB'],
-  maxBattery: ['电池', ''], maxPowerBudget: ['母线容量', ''], coolingRate: ['散热', '°C/s'],
-  cargoCapacity: ['货位', ''], maxDecoys: ['诱饵', ''], pumpRate: ['泵速', '/s'],
+  crushDepth: ['붕괴 수심', 'm'], maxHull: ['선체', 'HP'], baseMass: ['질량', ''], thrustForce: ['추력', ''],
+  noiseMult: ['소음 배율', '×'], lightRange: ['조명', 'px'], lightHalfAngle: ['반각', 'rad'],
+  sonarRange: ['탐지', 'px'], sonarCooldown: ['쿨다운', 's'], detectMimics: ['의태 간파', ''],
+  cutterRange: ['절단', 'px'], cutterRate: ['속도', '×'], cutterNoise: ['소음', 'dB'],
+  maxBattery: ['배터리', ''], maxPowerBudget: ['모선 용량', ''], coolingRate: ['방열', '°C/s'],
+  cargoCapacity: ['화물 칸', ''], maxDecoys: ['미끼', ''], pumpRate: ['펌프 속도', '/s'],
 };
 const tabs = ['refit', 'vault', 'telemetry'];
 const formatter = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
-export const outcomes = { EXTRACTED: ['打捞返航', 'EXTRACTED'], DESTROYED: ['潜钟失事', 'VESSEL LOST'],
-  ABORTED: ['航次中止', 'ABORTED'] };
+export const outcomes = { EXTRACTED: ['인양 후 귀환', 'EXTRACTED'], DESTROYED: ['잠수구 침몰', 'VESSEL LOST'],
+  ABORTED: ['잠수 중단', 'ABORTED'] };
 const logOutcome = dive => dive.causeOfLoss === 'DIVE_ABORTED' ? 'ABORTED' : dive.outcome;
 
 export function durationText(seconds) {
@@ -30,7 +30,7 @@ export function durationText(seconds) {
 }
 
 function statText(value) {
-  if (typeof value === 'boolean') return value ? '开' : '关';
+  if (typeof value === 'boolean') return value ? '켬' : '끔';
   return formatter.format(value);
 }
 
@@ -88,7 +88,7 @@ export function drawTelemetry(canvas, samples = [], maxHull) {
     ctx.textAlign = 'center';
     ctx.fillStyle = '#a6bcb4';
     ctx.font = '12px system-ui';
-    ctx.fillText('暂无航次 · NO TELEMETRY', width / 2, (bottom + top) / 2);
+    ctx.fillText('잠수 기록 없음 · NO TELEMETRY', width / 2, (bottom + top) / 2);
     return;
   }
   const xFor = p => left + (right - left) * p.t / duration;
@@ -167,8 +167,8 @@ export class DrydockController {
       const { tab, service, buy, system } = button.dataset;
       if (tab) this.selectTab(tab);
       if (system) this.selectSystem(system);
-      if (buy) this.mutate(() => api.buyUpgrade(buy), '组件安装完成 · INSTALLED', () => audio.playUpgradeInstall());
-      if (service) this.mutate(() => api.service(service), '整备完成 · SERVICED', () => audio.playDockHiss());
+      if (buy) this.mutate(() => api.buyUpgrade(buy), '부품 설치 완료 · INSTALLED', () => audio.playUpgradeInstall());
+      if (service) this.mutate(() => api.service(service), '정비 완료 · SERVICED', () => audio.playDockHiss());
     });
     find('.dock-tabs').addEventListener('keydown', event => {
       const index = tabs.indexOf(this.activeTab);
@@ -184,7 +184,7 @@ export class DrydockController {
     const status = this.api.connection;
     this.connection.dataset.status = status;
     this.connection.querySelector('span').textContent =
-      { connecting: '连接中 LINKING', online: '已连接 ONLINE', offline: '本地存档 OFFLINE' }[status];
+      { connecting: '연결 중 LINKING', online: '연결됨 ONLINE', offline: '로컬 저장 OFFLINE' }[status];
   }
 
   async enter(profile = null) {
@@ -248,8 +248,8 @@ export class DrydockController {
     this.credits.textContent = formatter.format(profile.credits);
     this.depth.textContent = formatter.format(Math.round(profile.deepestMeters));
     this.condition.replaceChildren(
-      textCell('船体 HULL  ' + Math.ceil(profile.hull) + '/' + profile.maxHull, 'mono'),
-      textCell('诱饵 DECOYS  ' + profile.decoys + '/' + profile.maxDecoys, 'mono'),
+      textCell('선체 HULL  ' + Math.ceil(profile.hull) + '/' + profile.maxHull, 'mono'),
+      textCell('미끼 DECOYS  ' + profile.decoys + '/' + profile.maxDecoys, 'mono'),
     );
     this.grid.innerHTML = Object.values(UPGRADE_DEFS).map(def => {
       const tier = clamp(Math.trunc(profile.upgrades?.[def.id]) || 1, 1, def.maxTier);
@@ -261,12 +261,12 @@ export class DrydockController {
           (next ? ' <i>→</i> <strong>' + statText(next[key]) + '</strong>' : '') + (unit ? ' <small>' + unit + '</small>' : '') + '</span>';
       }).join('');
       return '<article class="upgrade-card panel" data-upgrade="' + def.id + '"><header><div><h3>' + systems[def.id][0] +
-        '</h3><small>' + def.name + '</small></div><div class="tier-pips" aria-label="等级 ' + tier + ' / 4">' +
+        '</h3><small>' + def.name + '</small></div><div class="tier-pips" aria-label="등급 ' + tier + ' / 4">' +
         Array.from({ length: def.maxTier }, (_, i) => '<i class="' + (i < tier ? 'filled' : '') + '"></i>').join('') +
         '</div></header><div class="stat-deltas">' + stats + '</div><footer><span class="mono upgrade-cost">' +
         (next ? def.costs[tier] + ' <small>CR</small>' : 'TIER IV') + '</span><button type="button" class="trim-button" data-buy="' +
-        def.id + '" data-cost="' + (next ? def.costs[tier] : '') + '" aria-label="安装 ' + systems[def.id][0] + '">' +
-        (next ? '安装 <small>INSTALL</small>' : '满级 <small>MAX</small>') + '</button></footer></article>';
+        def.id + '" data-cost="' + (next ? def.costs[tier] : '') + '" aria-label="설치 ' + systems[def.id][0] + '">' +
+        (next ? '설치 <small>INSTALL</small>' : '최대 <small>MAX</small>') + '</button></footer></article>';
     }).join('');
     this.selectSystem(this.currentSystem, false);
     this.updateControls();
@@ -296,13 +296,13 @@ export class DrydockController {
       const position = relic.atlasIndex % 3 * 50 + '% ' + Math.floor(relic.atlasIndex / 3) * 100 + '%';
       return '<article class="relic ' + (found ? 'discovered' : 'unknown') + '"><div class="medallion" style="background-position:' +
         position + '"></div><div class="relic-label"><strong>' + relic.zhName + '</strong><small>' +
-        (found ? relic.name : '未发现 · ' + relic.minDepth + '–' + relic.maxDepth + ' m') + '</small></div></article>';
+        (found ? relic.name : '미발견 · ' + relic.minDepth + '–' + relic.maxDepth + ' m') + '</small></div></article>';
     }).join('');
   }
 
   async refreshTelemetry() {
     const ticket = ++this.ticket;
-    this.latest.textContent = '读取中';
+    this.latest.textContent = '불러오는 중';
     const [history, daily] = await Promise.allSettled([this.api.getHistory(), this.api.getDaily()]);
     if (ticket !== this.ticket) return;
     this.logs.replaceChildren();
@@ -316,7 +316,7 @@ export class DrydockController {
         appendLogRow(this.logs, [outcomes[outcome]?.[0] ?? outcome, Math.round(dive.maxDepth) + ' m',
           durationText(dive.durationSec), '+' + dive.creditsEarned + ' CR']);
       }
-      if (!dives.length) appendLogRow(this.logs, ['暂无航次记录 · EMPTY LOG']);
+      if (!dives.length) appendLogRow(this.logs, ['잠수 기록 없음 · EMPTY LOG']);
     } else {
       this.lastDive = null;
       this.latest.textContent = '—';
@@ -327,13 +327,13 @@ export class DrydockController {
       const { dateKey, seed, leaderboard = [] } = daily.value;
       this.dailySeed.textContent = dateKey + '  /  SEED ' + seed;
       for (const [i, row] of leaderboard.slice(0, 8).entries()) {
-        const name = row.callsign ?? row.playerName ?? row.name ?? '潜钟09';
+        const name = row.callsign ?? row.playerName ?? row.name ?? '잠수구 09';
         const depth = row.maxDepth ?? row.deepestMeters;
         const credits = row.creditsEarned ?? row.credits ?? row.score;
         appendLogRow(this.leaderboard, [String(row.rank ?? i + 1).padStart(2, '0') + '  ' + name,
           Number.isFinite(depth) ? Math.round(depth) + ' m' : '—', Number.isFinite(credits) ? credits + ' CR' : '—']);
       }
-      if (!leaderboard.length) appendLogRow(this.leaderboard, ['暂无返航成绩 · NO RUNS']);
+      if (!leaderboard.length) appendLogRow(this.leaderboard, ['귀환 기록 없음 · NO RUNS']);
     } else {
       this.dailySeed.textContent = '—';
       appendLogRow(this.leaderboard, [daily.reason.message]);

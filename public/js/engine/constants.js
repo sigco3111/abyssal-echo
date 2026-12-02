@@ -5,13 +5,13 @@ export const FIXED_DT = 1 / 60;
 export const DOCK_ZONE = Object.freeze({ x: 1200, y: 110, radius: 115 });
 
 export const STRATA = [
-  { id: 1, name: 'Twilight Silt Shelf', zhName: '暮光淤泥陆架', minDepth: 0, maxDepth: 350,
+  { id: 1, name: 'Twilight Silt Shelf', zhName: '황혼 실트 대륙붕', minDepth: 0, maxDepth: 350,
     waterTop: '#176778', waterBottom: '#09263e', rockColor: '#233949', rockHighlight: '#537267', accentColor: '#66eac9', ambientLight: 0.38 },
-  { id: 2, name: 'Thermal Vent Canyon', zhName: '热泉峡谷', minDepth: 350, maxDepth: 750,
+  { id: 2, name: 'Thermal Vent Canyon', zhName: '열수 협곡', minDepth: 350, maxDepth: 750,
     waterTop: '#0b2948', waterBottom: '#071525', rockColor: '#292e3d', rockHighlight: '#705247', accentColor: '#ff873e', ambientLight: 0.16 },
-  { id: 3, name: 'Whispering Pressure Trench', zhName: '低语重压海沟', minDepth: 750, maxDepth: 1200,
+  { id: 3, name: 'Whispering Pressure Trench', zhName: '속삭이는 압력 해구', minDepth: 750, maxDepth: 1200,
     waterTop: '#081426', waterBottom: '#030916', rockColor: '#18222f', rockHighlight: '#34565f', accentColor: '#39e1ee', ambientLight: 0.065 },
-  { id: 4, name: 'The Abyssal Choir', zhName: '深渊圣咏', minDepth: 1200, maxDepth: 1650,
+  { id: 4, name: 'The Abyssal Choir', zhName: '심연의 성가', minDepth: 1200, maxDepth: 1650,
     waterTop: '#09091b', waterBottom: '#020309', rockColor: '#1c182b', rockHighlight: '#483655', accentColor: '#daa9ff', ambientLight: 0.025 },
 ];
 
@@ -50,28 +50,28 @@ export function getUpgradeStats(upgrades = {}) {
 }
 
 export const SALVAGE_TYPES = [
-  ['copper_alloy', 'Copper Alloy', '铜合金', 34, 5, 10, '#d78d5f', 12, 350, 1.0],
-  ['quartz_shard', 'Quartz Shard', '石英晶片', 48, 3, 9, '#9ae6db', 18, 420, 1.3],
-  ['sunken_crate', 'Sunken Crate', '沉没货箱', 68, 10, 15, '#c5a064', 24, 520, 1.8],
-  ['thermal_core', 'Thermal Core', '热泉核心', 110, 8, 13, '#ff9049', 350, 750, 2.0],
-  ['titanium_scrap', 'Titanium Scrap', '钛合金残片', 92, 12, 14, '#acc0dc', 350, 1100, 1.9],
-  ['abyssal_crystal', 'Abyssal Crystal', '深渊水晶', 160, 7, 13, '#68d7ff', 750, 1510, 2.4],
-  ['abyssal_heart', 'Abyssal Heart', '深渊之心', 260, 11, 16, '#cf91ff', 1200, 1630, 3.0],
+  ['copper_alloy', 'Copper Alloy', '구리 합금', 34, 5, 10, '#d78d5f', 12, 350, 1.0],
+  ['quartz_shard', 'Quartz Shard', '석영 조각', 48, 3, 9, '#9ae6db', 18, 420, 1.3],
+  ['sunken_crate', 'Sunken Crate', '침몰 화물상자', 68, 10, 15, '#c5a064', 24, 520, 1.8],
+  ['thermal_core', 'Thermal Core', '열수 코어', 110, 8, 13, '#ff9049', 350, 750, 2.0],
+  ['titanium_scrap', 'Titanium Scrap', '티타늄 합금 파편', 92, 12, 14, '#acc0dc', 350, 1100, 1.9],
+  ['abyssal_crystal', 'Abyssal Crystal', '심연 수정', 160, 7, 13, '#68d7ff', 750, 1510, 2.4],
+  ['abyssal_heart', 'Abyssal Heart', '심연의 심장', 260, 11, 16, '#cf91ff', 1200, 1630, 3.0],
 ].map(([id, name, zhName, value, mass, radius, color, minDepth, maxDepth, mineTime]) =>
   ({ id, name, zhName, value, mass, radius, color, minDepth, maxDepth, mineTime }));
 
 export const CHOIR_HEART_DEF = {
-  id: 'choir_heart', kind: 'choir_heart', name: 'Abyssal Choir Heart', zhName: '深渊圣咏核心',
+  id: 'choir_heart', kind: 'choir_heart', name: 'Abyssal Choir Heart', zhName: '심연 성가 코어',
   value: 900, mass: 14, radius: 20, color: '#ffdf7a', mineTime: 4, minDepth: 1480, maxDepth: 1620,
 };
 
 export const BOUNTY_DEFS = [
-  ['first_haul', 'First Haul', '打捞初成', '带回价值至少 100 CR 的货物。', 'Extract with cargo worth at least 100 CR.', 90],
-  ['thermal_diver', 'Thermal Diver', '热泉潜航', '抵达 420 米深处并返航。', 'Reach 420 m and extract.', 160],
-  ['vault_breacher', 'Vault Breacher', '破壁者', '切开至少一座密封舱门并返航。', 'Breach a sealed vault and extract.', 180],
-  ['ghost_pilot', 'Ghost Pilot', '静默幽灵', '抵达 300 米并返航，全程未触发生物警报。', 'Reach 300 m and extract without triggering a creature alert.', 220],
-  ['relic_hunter', 'Relic Hunter', '深海寻遗', '带回至少一件遗物。', 'Extract with a relic.', 240],
-  ['abyssal_choir', 'Choir Master', '圣咏加冕', '带回深渊圣咏核心。', 'Extract with the Abyssal Choir Heart.', 600],
+  ['first_haul', 'First Haul', '첫 인양', '가치 100 CR 이상의 화물을 가지고 귀환하세요.', 'Extract with cargo worth at least 100 CR.', 90],
+  ['thermal_diver', 'Thermal Diver', '열수 잠항', '420m 수심에 도달한 뒤 귀환하세요.', 'Reach 420 m and extract.', 160],
+  ['vault_breacher', 'Vault Breacher', '격벽 파괴자', '밀폐 금고문을 하나 이상 절단하고 귀환하세요.', 'Breach a sealed vault and extract.', 180],
+  ['ghost_pilot', 'Ghost Pilot', '정숙의 유령', '300m에 도달한 뒤, 생물 경보를 한 번도 울리지 않고 귀환하세요.', 'Reach 300 m and extract without triggering a creature alert.', 220],
+  ['relic_hunter', 'Relic Hunter', '심해 유물 탐색', '유물을 하나 이상 가지고 귀환하세요.', 'Extract with a relic.', 240],
+  ['abyssal_choir', 'Choir Master', '성가의 대관', '심연 성가 코어를 가지고 귀환하세요.', 'Extract with the Abyssal Choir Heart.', 600],
 ].map(([id, name, zhName, descZh, descEn, reward]) => ({ id, name, zhName, descZh, descEn, reward }));
 
 export function evaluateBounties(summary) {
@@ -87,12 +87,12 @@ export function evaluateBounties(summary) {
 }
 
 export const RELIC_DEFS = [
-  ['brass_astrolabe', 'Brass Astrolabe', '黄铜星盘', 240, 5, 350, 640, '#e4b760', 147],
-  ['pressure_chronometer', 'Pressure Chronometer', '耐压航海钟', 370, 4, 750, 1120, '#88d7d0', 196],
-  ['leviathan_fang', 'Leviathan Fang', '利维坦之牙', 500, 9, 1200, 1560, '#d5d2b1', 110],
-  ['singularity_pearl', 'Singularity Pearl', '奇点珍珠', 560, 3, 1290, 1615, '#ba9fff', 294],
-  ['thermal_heart', 'Thermal Heart', '热泉之心', 320, 8, 420, 740, '#ff9258', 165],
-  ['abyssal_bell', 'Abyssal Bell', '深渊之钟', 640, 12, 1440, 1620, '#eacc79', 82],
+  ['brass_astrolabe', 'Brass Astrolabe', '황동 아스트롤라베', 240, 5, 350, 640, '#e4b760', 147],
+  ['pressure_chronometer', 'Pressure Chronometer', '내압 크로노미터', 370, 4, 750, 1120, '#88d7d0', 196],
+  ['leviathan_fang', 'Leviathan Fang', '레비아탄의 송곳니', 500, 9, 1200, 1560, '#d5d2b1', 110],
+  ['singularity_pearl', 'Singularity Pearl', '특이점 진주', 560, 3, 1290, 1615, '#ba9fff', 294],
+  ['thermal_heart', 'Thermal Heart', '열수의 심장', 320, 8, 420, 740, '#ff9258', 165],
+  ['abyssal_bell', 'Abyssal Bell', '심연의 종', 640, 12, 1440, 1620, '#eacc79', 82],
 ].map(([id, name, zhName, value, mass, minDepth, maxDepth, color, harmonicFreq], atlasIndex) =>
   ({ id, name, zhName, value, mass, minDepth, maxDepth, color, harmonicFreq, atlasIndex, asset: 'assets/relics-atlas.jpg' }));
 
